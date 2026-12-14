@@ -11,25 +11,12 @@ public class Program
         var warehouse = new Warehouse(
             1,
             "Warehouse W1",
-            new List<Product> { laptop, mouse },
-            0,
-            0);
+            new List<Product> { laptop, mouse });
 
-        DisplayWarehouseInfo(warehouse);
-    }
-
-    public static void DisplayWarehouseInfo(Warehouse warehouse)
-    {
-        Console.WriteLine($"Warehouse ID: {warehouse.WarehouseId}");
-        Console.WriteLine($"Name: {warehouse.Name}");
-        Console.WriteLine($"Surplus: {warehouse.Surplus}");
-        Console.WriteLine($"Shortage: {warehouse.Shortage}");
-        Console.WriteLine("Inventory:");
-
-        foreach (var product in warehouse.Inventory)
-        {
-            Console.WriteLine($"- {product.Name}: {product.Quantity}");
-        }
+        InventoryManager invMgr = new InventoryManager();
+        invMgr.addWarehouse(warehouse);
+        invMgr.trackProductQuantities(warehouse);
+        invMgr.CheckForShortages(warehouse);
+        invMgr.CheckForSurpluses(warehouse);
     }
 }
- 
