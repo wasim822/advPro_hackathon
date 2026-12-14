@@ -6,15 +6,18 @@ public class Program
     {
         Console.WriteLine("Welcome to the Warehouse Management System");
 
-        var laptop = new Product(1, "Laptop", 5);
-        var mouse = new Product(2, "Mouse", 20);
+        var laptop = new Product("Laptop", 5);
+        var mouse = new Product("Mouse", 20);
         var warehouse = new Warehouse(
             1,
             "Warehouse W1",
-            new List<Product> { laptop, mouse },
-            0,
-            0);
+            new List<Product> { laptop, mouse });
 
+        InventoryManager invMgr = new InventoryManager();
+        invMgr.addWarehouse(warehouse);
+        invMgr.trackProductQuantities(warehouse);
+        invMgr.CheckForShortages(warehouse);
+        invMgr.CheckForSurpluses(warehouse);
         DisplayWarehouseInfo(warehouse);
     }
 
@@ -22,8 +25,6 @@ public class Program
     {
         Console.WriteLine($"Warehouse ID: {warehouse.WarehouseId}");
         Console.WriteLine($"Name: {warehouse.Name}");
-        Console.WriteLine($"Surplus: {warehouse.Surplus}");
-        Console.WriteLine($"Shortage: {warehouse.Shortage}");
         Console.WriteLine("Inventory:");
 
         foreach (var product in warehouse.Inventory)
@@ -41,13 +42,10 @@ public class Program
         Console.WriteLine("4. Transfer Stock");
         Console.WriteLine("5. Add Product to Warehouse");
         Console.WriteLine("6. Remove Product from Warehouse");
-        Console.WriteLine("7. Exit");  
-
-        HandleUserInput();
-        
+        Console.WriteLine("7. Exit");
     }
 
-    public static void HandleUserInput()
+    public static void HandleUserInput(Warehouse warehouse)
     {
         while (true)
         {
@@ -71,7 +69,7 @@ public class Program
                     break;
                 case "4":
                     // Transfer Stock
-                    
+
                     break;
                 case "5":
                     // Add Product to Warehouse
@@ -113,42 +111,3 @@ public class Program
         }
     }
 }
- 
-
-
-
-
-//  Project 6: Smart Inventory & Supply Distribution System
-
-// Problem Statement
-
-// A distribution company operates several storage facilities and needs a software system to 
-
-// monitor inventory levels and distribute products between facilities based on demand.
-
-// Each facility maintains its own inventory. When a facility experiences a shortage of a 
-
-// particular product, the system should identify another facility with sufficient stock and 
-
-// recommend or execute an inventory transfer. Your team has been asked to develop a 
-
-// prototype that manages inventory, identifies shortages, and coordinates stock transfers 
-
-// efficiently.
-
-// Key Requirements
-
-// • Classes: Product, Warehouse, Inventory, TransferRequest, InventoryManager.
-
-// • Track product quantities across multiple warehouses.
-
-// • Identify inventory shortages and available surplus stock.
-
-// • Recommend or execute transfers between warehouses.
-
-// • Prevent transfers that exceed available inventory.
-
-// • Parallelize inventory validation or warehouse availability checks.
-
-// • Handle invalid products, insufficient stock, and invalid transfer requests.
- 
