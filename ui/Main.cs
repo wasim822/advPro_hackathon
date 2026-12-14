@@ -23,8 +23,8 @@ public class Program
     {
         Console.WriteLine($"Warehouse ID: {warehouse.WarehouseId}");
         Console.WriteLine($"Name: {warehouse.Name}");
-        Console.WriteLine($"Surplus: {warehouse.Surplus}");
-        Console.WriteLine($"Shortage: {warehouse.Shortage}");
+        Console.WriteLine($"Surplus: {warehouse}");
+        Console.WriteLine($"Shortage: {warehouse}");
         Console.WriteLine("Inventory:");
 
         foreach (var product in warehouse.Inventory)

@@ -13,4 +13,9 @@ public class Product
         Name = name;
         Quantity = quantity;
     }
+
+    internal Product CopyWithQuantity(int quantity)
+    {
+        throw new NotImplementedException();
+    }
 }
