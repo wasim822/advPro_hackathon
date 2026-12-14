@@ -21,14 +21,26 @@ public class Warehouse
     public void addProduct()
     {
         Console.Write("New product id:");
-        int productID;
+        int inputID;
 
+        // Check if the input ID exists in the database
+        // Code here
+
+        // If the input ID is valid, ask for product name:
+        Console.Write("New product name:");
+        string productName;
+
+        // Check if the input product name exists in the database
+        // Code here
     }
 
     // A function to remove a product in the existing list of products
     public void removeProduct()
     {
         Console.Write("Remove product id:");
+        int inputID;
+        // Check if input ID matches with any current product ID in the database
+        // 
     }
 
     // A function to add items of a product to a warehouse's inventory
@@ -39,4 +51,7 @@ public class Warehouse
 
     // A function to remove items of a product to a warehouse's inventory
     public void removeQuantity()
+    {
+
+    }
 }
