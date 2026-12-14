@@ -4,7 +4,7 @@ public class Warehouse
 {
     private int warehouse_id;
     private string name;
-    private List<Product> inventory;
+    public List<Product> inventory { get; private set; }
     private int surplus;
     private int shortage;
 
