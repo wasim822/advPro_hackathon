@@ -16,4 +16,27 @@ public class Warehouse
         this.surplus = surplus;
         this.shortage = shortage;
     }
+
+    // A function to add new product in the existing list of products
+    public void addProduct()
+    {
+        Console.Write("New product id:");
+        int productID;
+
+    }
+
+    // A function to remove a product in the existing list of products
+    public void removeProduct()
+    {
+        Console.Write("Remove product id:");
+    }
+
+    // A function to add items of a product to a warehouse's inventory
+    public void addQuantity()
+    {
+
+    }
+
+    // A function to remove items of a product to a warehouse's inventory
+    public void removeQuantity()
 }
