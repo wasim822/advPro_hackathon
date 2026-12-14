@@ -7,4 +7,15 @@ public class Product
         this.product_id = product_id;
         this.name = name;
     }
+
+    // Read-only access so other classes (like Warehouse) can see the id and name
+    public int ProductId
+    {
+        get { return product_id; }
+    }
+
+    public string Name
+    {
+        get { return name; }
+    }
 }
