@@ -1,19 +1,17 @@
-using System.Net.Http.Headers;
-
 public class Warehouse
 {
-    private int warehouse_id;
-    private string name;
-    public List<Product> inventory { get; private set; }
-    private int surplus;
-    private int shortage;
+    public int WarehouseId { get; }
+    public string Name { get; }
+    public List<Product> Inventory { get; }
+    public int Surplus { get; set; }
+    public int Shortage { get; set; }
 
-    public Warehouse(int warehouse_id, string name, List<Product> inventory, int surplus, int shortage)
+    public Warehouse(int warehouseId, string name, List<Product> inventory, int surplus, int shortage)
     {
-        this.warehouse_id = warehouse_id;
-        this.name = name;
-        this.inventory = inventory;
-        this.surplus = surplus;
-        this.shortage = shortage;
+        WarehouseId = warehouseId;
+        Name = name;
+        Inventory = inventory;
+        Surplus = surplus;
+        Shortage = shortage;
     }
 }

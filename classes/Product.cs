@@ -1,10 +1,13 @@
 public class Product
 {
-    private int product_id;
-    private string name;
-    public Product(int product_id, string name)
+    public int ProductId { get; }
+    public string Name { get; }
+    public int Quantity { get; set; }
+
+    public Product(int productId, string name, int quantity = 0)
     {
-        this.product_id = product_id;
-        this.name = name;
+        ProductId = productId;
+        Name = name;
+        Quantity = quantity;
     }
 }
