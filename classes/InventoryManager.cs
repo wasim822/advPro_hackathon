@@ -1,3 +1,5 @@
+using classes;
+
 public class InventoryManager
 {
     // terminal ui
@@ -6,7 +8,7 @@ public class InventoryManager
     {
         warehouses = new List<Warehouse>();
     }
-
+ 
     public void trackProductQuantities(Warehouse warehouse)
     {
         Console.WriteLine($"> Checking product quantities for {warehouse.Name}:");
@@ -46,10 +48,24 @@ public class InventoryManager
             }
         }
     }
-
+ 
     public void addWarehouse(Warehouse warehouse)
     {
         warehouses.Add(warehouse);
         Console.WriteLine($"[!] Warehouse {warehouse.Name} added to the inventory management system.");
     }
+ 
+    public void recommendProductTransfers(Warehouse sourceWarehouse, Warehouse targetWarehouse)
+    {
+        Console.WriteLine($"> Recommending product transfers from {sourceWarehouse.Name} to {targetWarehouse.Name}:");
+        foreach (var product in sourceWarehouse.Inventory)
+        {
+            if (product.Quantity > 50) // Assuming 50 is the threshold for surplus
+            {
+                int transferQuantity = product.Quantity - 50; // Transfer excess quantity
+                Console.WriteLine($"[!] Recommend transferring {transferQuantity} units of {product.Name} from {sourceWarehouse.Name} to {targetWarehouse.Name}.");
+            }
+        }
+    }
 }
+ 
