@@ -1,3 +1,5 @@
+using System;
+
 public class Product
 {
     public int ProductId { get; }

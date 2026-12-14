@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public class Warehouse
 {
     public int WarehouseId { get; }
