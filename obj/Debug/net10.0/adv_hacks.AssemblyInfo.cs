@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("adv_hacks")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0c6039c0474f1d2761108e97ac4a490f22344c76")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c894375fc21e7d2298f1d7f64c6f8f2907968d9b")]
 [assembly: System.Reflection.AssemblyProductAttribute("adv_hacks")]
 [assembly: System.Reflection.AssemblyTitleAttribute("adv_hacks")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

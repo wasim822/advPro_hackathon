@@ -4,9 +4,10 @@ public class Product
     public string Name { get; }
     public int Quantity { get; set; }
 
-    public Product(int productId, string name, int quantity = 0)
+    public Product(string name, int quantity)
     {
-        ProductId = productId;
+        Random random = new Random();
+        ProductId = random.Next(1, 999999);
         Name = name;
         Quantity = quantity;
     }

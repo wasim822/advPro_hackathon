@@ -6,8 +6,8 @@ public class Program
     {
         Console.WriteLine("Welcome to the Warehouse Management System");
 
-        var laptop = new Product(1, "Laptop", 5);
-        var mouse = new Product(2, "Mouse", 20);
+        var laptop = new Product("Laptop", 5);
+        var mouse = new Product("Mouse", 20);
         var warehouse = new Warehouse(
             1,
             "Warehouse W1",
