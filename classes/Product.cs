@@ -13,15 +13,4 @@ public class Product
         Name = name;
         Quantity = quantity;
     }
-
-    // Read-only access so other classes (like Warehouse) can see the id and name
-    public int ProductId
-    {
-        get { return product_id; }
-    }
-
-    public string Name
-    {
-        get { return name; }
-    }
 }

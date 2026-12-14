@@ -2,41 +2,21 @@ namespace classes
 {
     public class Warehouse
     {
-        private int warehouse_id;
-        private string name;
-        private List<Product> inventory;
-
-        // How many items of each product this warehouse has.
-        // Key = product id, Value = quantity
-        private Dictionary<int, int> quantities;
+        // Public so other classes (like InventoryManager) can read them, but only Warehouse can change them
+        public int WarehouseId { get; private set; }
+        public string Name { get; private set; }
+        public List<Product> Inventory { get; private set; }
 
         public Warehouse(int warehouse_id, string name, List<Product> inventory)
         {
-            this.warehouse_id = warehouse_id;
-            this.name = name;
-            this.inventory = inventory;
-
-            // Every product starts with 0 items
-            quantities = new Dictionary<int, int>();
-            foreach (Product product in inventory)
-            {
-                quantities[product.ProductId] = 0;
-            }
+            WarehouseId = warehouse_id;
+            Name = name;
+            Inventory = inventory;
         }
 
         // A function to add new product in the existing list of products
         public void addProduct()
         {
-            int inputID = readNumber("New product id: ");
-
-            // Check if the input ID exists in the database
-            if (findProductById(inputID) != null)
-            {
-                Console.WriteLine("A product with id " + inputID + " already exists.");
-                return;
-            }
-
-            // If the input ID is valid, ask for product name
             Console.Write("New product name: ");
             string productName = (Console.ReadLine() ?? "").Trim();
 
@@ -53,9 +33,17 @@ namespace classes
                 return;
             }
 
-            inventory.Add(new Product(inputID, productName));
-            quantities[inputID] = 0;
-            Console.WriteLine("Added product " + inputID + " - " + productName + ".");
+            int startingQuantity = readNumber("Starting quantity: ");
+            if (startingQuantity < 0)
+            {
+                Console.WriteLine("Quantity cannot be negative.");
+                return;
+            }
+
+            // Product picks its own id, so show it to the user
+            Product newProduct = new Product(productName, startingQuantity);
+            Inventory.Add(newProduct);
+            Console.WriteLine("Added product " + newProduct.ProductId + " - " + newProduct.Name + " (" + newProduct.Quantity + " items).");
         }
 
         // A function to remove a product in the existing list of products
@@ -71,8 +59,7 @@ namespace classes
                 return;
             }
 
-            inventory.Remove(product);
-            quantities.Remove(inputID);
+            Inventory.Remove(product);
             Console.WriteLine("Removed product " + inputID + " - " + product.Name + ".");
         }
 
@@ -95,8 +82,8 @@ namespace classes
                 return;
             }
 
-            quantities[inputID] = quantities[inputID] + amount;
-            Console.WriteLine(product.Name + " now has " + quantities[inputID] + " items.");
+            product.Quantity = product.Quantity + amount;
+            Console.WriteLine(product.Name + " now has " + product.Quantity + " items.");
         }
 
         // A function to remove items of a product from a warehouse's inventory
@@ -119,14 +106,14 @@ namespace classes
             }
 
             // Can't remove more than what's in stock
-            if (amount > quantities[inputID])
+            if (amount > product.Quantity)
             {
-                Console.WriteLine("Not enough stock. " + product.Name + " only has " + quantities[inputID] + " items.");
+                Console.WriteLine("Not enough stock. " + product.Name + " only has " + product.Quantity + " items.");
                 return;
             }
 
-            quantities[inputID] = quantities[inputID] - amount;
-            Console.WriteLine(product.Name + " now has " + quantities[inputID] + " items.");
+            product.Quantity = product.Quantity - amount;
+            Console.WriteLine(product.Name + " now has " + product.Quantity + " items.");
         }
 
         // ---------- Helper functions ----------
@@ -151,7 +138,7 @@ namespace classes
         // Returns the product with this id, or null if it doesn't exist
         private Product? findProductById(int id)
         {
-            foreach (Product product in inventory)
+            foreach (Product product in Inventory)
             {
                 if (product.ProductId == id)
                 {
@@ -164,7 +151,7 @@ namespace classes
         // Returns the product with this name (ignores upper/lower case), or null if it doesn't exist
         private Product? findProductByName(string productName)
         {
-            foreach (Product product in inventory)
+            foreach (Product product in Inventory)
             {
                 if (product.Name.ToLower() == productName.ToLower())
                 {
@@ -175,4 +162,3 @@ namespace classes
         }
     }
 }
-
