@@ -1,15 +1,17 @@
-using System.Collections.Generic;
-
-public class Warehouse
+namespace classes
 {
-    public int WarehouseId { get; }
-    public string Name { get; }
-    public List<Product> Inventory { get; }
-
-    public Warehouse(int warehouseId, string name, List<Product> inventory)
+    public class Warehouse
     {
-        WarehouseId = warehouseId;
-        Name = name;
-        Inventory = inventory;
+        public int WarehouseId { get; }
+        public string Name { get; }
+        public List<Product> Inventory { get; }
+
+        public Warehouse(int warehouseId, string name, List<Product> inventory)
+        {
+            WarehouseId = warehouseId;
+            Name = name;
+            Inventory = inventory;
+        }
     }
 }
+

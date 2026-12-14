@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using classes;
 
 public class Program
 {
@@ -14,18 +15,16 @@ public class Program
             "Warehouse W1",
             new List<Product> { laptop, mouse });
 
-        InventoryManager invMgr = new InventoryManager();
-        invMgr.addWarehouse(warehouse);
-        invMgr.trackProductQuantities(warehouse);
-        invMgr.CheckForShortages(warehouse);
-        invMgr.CheckForSurpluses(warehouse);
         DisplayWarehouseInfo(warehouse);
+        Options();
     }
 
     public static void DisplayWarehouseInfo(Warehouse warehouse)
     {
         Console.WriteLine($"Warehouse ID: {warehouse.WarehouseId}");
         Console.WriteLine($"Name: {warehouse.Name}");
+        Console.WriteLine($"Surplus: {warehouse.Surplus}");
+        Console.WriteLine($"Shortage: {warehouse.Shortage}");
         Console.WriteLine("Inventory:");
 
         foreach (var product in warehouse.Inventory)
@@ -44,13 +43,15 @@ public class Program
         Console.WriteLine("5. Add Product to Warehouse");
         Console.WriteLine("6. Remove Product from Warehouse");
         Console.WriteLine("7. Exit");
+
+        HandleUserInput();
+
     }
 
-    public static void HandleUserInput(Warehouse warehouse)
+    public static void HandleUserInput()
     {
         while (true)
         {
-            Options();
             Console.Write("Enter your choice: ");
             var input = Console.ReadLine();
 
@@ -58,15 +59,15 @@ public class Program
             {
                 case "1":
                     // View Warehouse Inventory
-                    DisplayWarehouseInfo(warehouse);
+
                     break;
                 case "2":
                     // Check for Shortages
-                    CheckForShortages(warehouse);
+
                     break;
                 case "3":
                     // Check for Surpluses
-                    CheckForSurpluses(warehouse);
+
                     break;
                 case "4":
                     // Transfer Stock
@@ -112,3 +113,41 @@ public class Program
         }
     }
 }
+
+
+
+
+
+//  Project 6: Smart Inventory & Supply Distribution System
+
+// Problem Statement
+
+// A distribution company operates several storage facilities and needs a software system to 
+
+// monitor inventory levels and distribute products between facilities based on demand.
+
+// Each facility maintains its own inventory. When a facility experiences a shortage of a 
+
+// particular product, the system should identify another facility with sufficient stock and 
+
+// recommend or execute an inventory transfer. Your team has been asked to develop a 
+
+// prototype that manages inventory, identifies shortages, and coordinates stock transfers 
+
+// efficiently.
+
+// Key Requirements
+
+// • Classes: Product, Warehouse, Inventory, TransferRequest, InventoryManager.
+
+// • Track product quantities across multiple warehouses.
+
+// • Identify inventory shortages and available surplus stock.
+
+// • Recommend or execute transfers between warehouses.
+
+// • Prevent transfers that exceed available inventory.
+
+// • Parallelize inventory validation or warehouse availability checks.
+
+// • Handle invalid products, insufficient stock, and invalid transfer requests.
