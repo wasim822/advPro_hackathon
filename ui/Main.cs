@@ -16,7 +16,7 @@ public class Program
             new List<Product> { laptop, mouse });
 
         DisplayWarehouseInfo(warehouse);
-        Options();
+        Options(warehouse);
     }
 
     public static void DisplayWarehouseInfo(Warehouse warehouse)
@@ -33,7 +33,7 @@ public class Program
         }
     }
 
-    public static void Options()
+    public static void Options(Warehouse warehouse)
     {
         Console.WriteLine("Options:");
         Console.WriteLine("1. View Warehouse Inventory");
@@ -44,11 +44,11 @@ public class Program
         Console.WriteLine("6. Remove Product from Warehouse");
         Console.WriteLine("7. Exit");
 
-        HandleUserInput();
+        HandleUserInput(warehouse);
 
     }
 
-    public static void HandleUserInput()
+    public static void HandleUserInput(Warehouse warehouse)
     {
         while (true)
         {
@@ -59,15 +59,15 @@ public class Program
             {
                 case "1":
                     // View Warehouse Inventory
-
+                    DisplayWarehouseInfo(warehouse);
                     break;
                 case "2":
                     // Check for Shortages
-
+                    CheckForShortages(warehouse);
                     break;
                 case "3":
                     // Check for Surpluses
-
+                    CheckForSurpluses(warehouse);
                     break;
                 case "4":
                     // Transfer Stock

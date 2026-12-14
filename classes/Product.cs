@@ -14,8 +14,12 @@ public class Product
         Quantity = quantity;
     }
 
-    internal Product CopyWithQuantity(int quantity)
+    private Product(int productId, string name, int quantity)
     {
-        throw new NotImplementedException();
+        ProductId = productId;
+        Name = name;
+        Quantity = quantity;
     }
+
+    internal Product CopyWithQuantity(int quantity) => new Product(ProductId, Name, quantity);
 }

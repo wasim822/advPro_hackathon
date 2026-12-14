@@ -103,12 +103,7 @@ public class TransferRequest
         foreach (TransferProduct p in products)
         {
             Product source = w_coming.FindProduct(p.Id)!;
-            Product receiving = new Product
-            {
-                Id = source.Id,
-                Name = source.Name,
-                Quantity = p.Quantity
-            };
+            Product receiving = source.CopyWithQuantity(p.Quantity);
 
             w_going.AddItem(receiving);
             w_coming.RemoveItem(p.Id, p.Quantity);
