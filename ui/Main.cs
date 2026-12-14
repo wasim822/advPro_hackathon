@@ -18,6 +18,5 @@ public class Program
         invMgr.trackProductQuantities(warehouse);
         invMgr.CheckForShortages(warehouse);
         invMgr.CheckForSurpluses(warehouse);
-        invMgr.recommendProductTransfers(warehouse, new Warehouse(2, "Warehouse W2", new List<Product>()));
     }
 }
